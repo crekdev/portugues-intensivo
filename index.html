@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Português em 16 semanas</title>
+  <meta name="description" content="Programa intensivo de 16 semanas para que hispanohablantes aprendan a escuchar y hablar portugués de Brasil desde cero.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#programa">Saltar al programa</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28">
+        <span>Português em 16 semanas</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#rutina">Rutina</a>
+        <a href="#programa">Programa</a>
+        <a href="#videos">Videos</a>
+        <a href="#lecturas">Lecturas</a>
+        <a href="#series">Series</a>
+        <a href="#portunol">Portuñol</a>
+        <a href="#recursos">Recursos</a>
+      </nav>
+      <button class="theme" type="button" id="themeBtn" aria-label="Cambiar tema claro u oscuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1>Português em<br>16 semanas.</h1>
+          <p class="lead">Un programa intensivo para hispanohablantes que quieren <strong>escuchar y hablar</strong> portugués de Brasil desde cero y llegar a conversar con soltura en cuatro meses.</p>
+          <ul class="hero__facts">
+            <li><b>~2,5 h</b> al día de lunes a viernes</li>
+            <li><b>~300 h</b> de práctica en total</li>
+            <li><b>A1 → B1+/B2</b> en expresión oral</li>
+          </ul>
+          <div class="start">
+            <label for="startDate">¿Cuándo empiezas?</label>
+            <input type="date" id="startDate">
+            <p class="start__status" id="startStatus" aria-live="polite">Elige una fecha para ver en qué semana vas.</p>
+          </div>
+        </div>
+
+        <figure class="calendar" aria-label="Mapa de las 16 semanas por fase">
+          <div class="calendar__grid" id="weekGrid"></div>
+          <figcaption class="calendar__legend" id="phaseLegend"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- REALIDAD -->
+    <section class="band">
+      <div class="wrap band__inner">
+        <p><strong>Lo realista:</strong> en 16 semanas intensivas un hispanohablante puede conversar en Brasil, viajar, hacer amigos y entender series con subtítulos en portugués. La precisión gramatical y el acento nativo siguen mejorando después. La clave no es estudiar más gramática, sino <em>hablar desde la semana 2</em> y escuchar todos los días.</p>
+      </div>
+    </section>
+
+    <!-- RUTINA -->
+    <section id="rutina" class="section">
+      <div class="wrap">
+        <h2>La rutina diaria</h2>
+        <p class="section__intro">Cinco bloques cortos rinden más que una sesión larga. Repartidos en el día, suman unas 2 h 35 min de lunes a viernes, más el fin de semana.</p>
+        <ol class="routine" id="routine"></ol>
+        <div class="weekend" id="weekend"></div>
+      </div>
+    </section>
+
+    <!-- PROGRAMA -->
+    <section id="programa" class="section section--tint">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>El programa, semana a semana</h2>
+          <div class="progress" aria-label="Avance total">
+            <div class="progress__bar"><span id="totalBar"></span></div>
+            <p id="totalText">0 de 0 tareas</p>
+          </div>
+        </div>
+        <div class="phases" id="phases"></div>
+        <div class="weeks" id="weeks"></div>
+        <button class="btn btn--ghost" type="button" id="resetBtn">Borrar mi avance</button>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="section">
+      <div class="wrap">
+        <h2>Videos de clases y consejos</h2>
+        <p class="section__intro">Todos son de portugués de Brasil y gratuitos en YouTube. Toca un video para reproducirlo aquí o ábrelo en YouTube.</p>
+        <div class="chips" id="videoFilters" role="group" aria-label="Filtrar videos por tema"></div>
+        <div class="videos" id="videoGrid"></div>
+        <h3 class="sub">Canales para seguir</h3>
+        <ul class="linklist" id="channels"></ul>
+      </div>
+    </section>
+
+    <!-- LECTURAS -->
+    <section id="lecturas" class="section section--tint">
+      <div class="wrap">
+        <h2>Lecturas según tu nivel</h2>
+        <p class="section__intro">Leer en voz alta es práctica de habla. Elige un texto de tu nivel y léelo mientras lo escuchas, o grábate leyéndolo.</p>
+        <div class="tabs" role="tablist" aria-label="Nivel de lectura" id="levelTabs"></div>
+        <div id="readings" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- SERIES -->
+    <section id="series" class="section">
+      <div class="wrap">
+        <h2>Series brasileñas en Prime Video</h2>
+        <p class="section__intro">Producciones brasileñas ordenadas por dificultad. Configura <strong>audio y subtítulos en portugués (Brasil)</strong>: así entrenas el oído y no la lectura en español. El catálogo puede variar según el país; búscalas por nombre en la app.</p>
+        <div class="method">
+          <h3>Cómo ver una serie para aprender</h3>
+          <ol>
+            <li>Primer visionado del episodio con subtítulos en portugués, sin pausar.</li>
+            <li>Elige una escena de 2–3 minutos y repítela pausando frase por frase.</li>
+            <li>Anota 10 frases útiles y pásalas a Anki con el contexto.</li>
+            <li>Haz shadowing de la escena: repite al mismo tiempo que el personaje.</li>
+          </ol>
+        </div>
+        <div class="series" id="seriesList"></div>
+      </div>
+    </section>
+
+    <!-- PORTUÑOL -->
+    <section id="portunol" class="section section--ink">
+      <div class="wrap">
+        <h2>Trampas del portuñol</h2>
+        <p class="section__intro">Tu español es un atajo enorme y, a la vez, la fuente de tus errores más frecuentes. Aprende estas reglas en la semana 3.</p>
+        <div class="split">
+          <div>
+            <h3 class="sub">Falsos amigos</h3>
+            <div class="table-wrap">
+              <table class="fa">
+                <thead><tr><th scope="col">Portugués</th><th scope="col">Significa</th><th scope="col">Ojo</th></tr></thead>
+                <tbody id="falseFriends"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="sub">Convierte del español al portugués</h3>
+            <ul class="rules" id="rules"></ul>
+            <p class="note">Son tendencias, no reglas absolutas: confirma siempre en el diccionario.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSEJOS -->
+    <section id="consejos" class="section">
+      <div class="wrap">
+        <h2>Ocho consejos para un programa intensivo</h2>
+        <div class="tips" id="tips"></div>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="section section--tint">
+      <div class="wrap">
+        <h2>Recursos gratuitos</h2>
+        <div class="split">
+          <div>
+            <h3 class="sub">Podcasts y audio</h3>
+            <ul class="linklist" id="audio"></ul>
+          </div>
+          <div>
+            <h3 class="sub">Herramientas</h3>
+            <ul class="linklist" id="tools"></ul>
+          </div>
+        </div>
+        <p class="note">Opcional y de pago: un tutor en italki o Preply 1–2 veces por semana desde la fase 2 acelera la corrección de errores. Todo lo demás del programa es gratuito, salvo la suscripción a Prime Video.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Tu avance se guarda solo en este navegador. Para que los videos se reproduzcan dentro del sitio, ábrelo desde un servidor web (por ejemplo GitHub Pages o Netlify); si lo abres como archivo local, usa el enlace «Abrir en YouTube».</p>
+      <p>Boa sorte e bons estudos!</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
