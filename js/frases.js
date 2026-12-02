@@ -43,45 +43,84 @@
   const selVoz = $("#voz");
   const aviso = $("#vozAviso");
 
+  /* Nunca se usa una voz que no sea portuguesa: leer portugués con una voz
+     en español enseña mal la pronunciación. Si no hay voz pt, se avisa. */
+  const RANKING = [/natural|online|neural/i, /google/i, /francisca|thalita|antonio|luciana|felipe|maria|daniel/i];
+  const puntaje = (v) => {
+    let p = /^pt[-_]br/i.test(v.lang) ? 100 : 0;
+    RANKING.forEach((re, i) => { if (re.test(v.name)) p += 30 - i * 10; });
+    return p;
+  };
+  let listaVoces = [];
+  let vocesCargadas = false;
+
   function cargarVoces() {
     if (!synth) {
       selVoz.innerHTML = "<option>Sin audio</option>";
       selVoz.disabled = true;
-      aviso.textContent = "Tu navegador no tiene síntesis de voz. Prueba con Chrome, Edge o Safari actualizados. Puedes practicar igual leyendo en voz alta.";
+      mostrarAviso("sin-synth");
       return;
     }
     const todas = synth.getVoices();
-    const br = todas.filter((v) => /^pt[-_]br/i.test(v.lang));
-    const otrasPt = todas.filter((v) => /^pt/i.test(v.lang) && !br.includes(v));
-    const lista = br.concat(otrasPt);
-    if (!lista.length) {
+    if (todas.length) vocesCargadas = true;
+    listaVoces = todas.filter((v) => /^pt/i.test(v.lang)).sort((a, b) => puntaje(b) - puntaje(a));
+    if (!listaVoces.length) {
       voz = null;
-      selVoz.innerHTML = "<option>Voz del sistema</option>";
+      selVoz.innerHTML = "<option>Sin voz en portugués</option>";
       selVoz.disabled = true;
-      aviso.textContent = todas.length
-        ? "No encontré una voz en portugués en este dispositivo. Instala la voz «Português (Brasil)» en la configuración de idioma de tu sistema y recarga la página."
-        : "";
+      if (vocesCargadas) mostrarAviso("sin-pt");
       return;
     }
     selVoz.disabled = false;
-    voz = lista.find((v) => v.name === st.prefs.voz) ||
-      br.find((v) => /google|luciana|francisca|thalita|natural|online/i.test(v.name)) ||
-      lista[0];
-    selVoz.innerHTML = lista.map((v, i) =>
+    voz = listaVoces.find((v) => v.name === st.prefs.voz) || listaVoces[0];
+    selVoz.innerHTML = listaVoces.map((v, i) =>
       `<option value="${i}" ${v === voz ? "selected" : ""}>${esc(v.name.replace(/^Microsoft\s+/, ""))} · ${esc(v.lang)}</option>`).join("");
-    selVoz.onchange = () => { voz = lista[+selVoz.value]; st.prefs.voz = voz.name; guardar(); decir("Oi, tudo bem?"); };
-    aviso.textContent = br.length ? "" : "Solo encontré una voz de Portugal. Sirve, pero suena distinto al portugués de Brasil.";
+    selVoz.onchange = () => { voz = listaVoces[+selVoz.value]; st.prefs.voz = voz.name; guardar(); decir("Oi, tudo bem? Tudo certo por aqui."); };
+    mostrarAviso(listaVoces.some((v) => /^pt[-_]br/i.test(v.lang)) ? null : "solo-pt-pt");
   }
+
+  const AVISOS = {
+    "sin-synth": `<b>Este navegador no reproduce audio.</b> Abre la página en Google Chrome o Microsoft Edge. Mientras tanto puedes practicar leyendo en voz alta.`,
+    "sin-pt": `<b>Este navegador no tiene una voz en portugués de Brasil</b>, solo voces en otros idiomas. Por eso no se reproduce el audio: leído con una voz en español, el portugués suena con acento español.
+      <span class="aviso__opciones">
+        <span><b>Opción rápida:</b> abre esta página en <b>Google Chrome</b> o <b>Microsoft Edge</b>, que ya traen voces de Brasil.</span>
+        <span><b>En Windows:</b> Configuración → Hora e idioma → Voz → Agregar voces → <i>Português (Brasil)</i>. Después cierra y abre el navegador.</span>
+        <span><b>En iPhone:</b> Configuración → Accesibilidad → Contenido leído → Voces → Portugués (Brasil). <b>En Android:</b> usa Chrome.</span>
+      </span>`,
+    "solo-pt-pt": `Solo encontré una voz de Portugal. Sirve, pero suena distinto al portugués de Brasil: si puedes, usa Chrome o Edge.`
+  };
+  function mostrarAviso(tipo) {
+    aviso.innerHTML = tipo ? AVISOS[tipo] : "";
+    aviso.classList.toggle("ajustes__aviso--fuerte", tipo === "sin-pt" || tipo === "sin-synth");
+  }
+
   cargarVoces();
-  if (synth && "onvoiceschanged" in synth) synth.onvoiceschanged = cargarVoces;
+  if (synth) {
+    if ("onvoiceschanged" in synth) synth.onvoiceschanged = cargarVoces;
+    // Algunos navegadores tardan en entregar la lista y no avisan: reintenta unos segundos.
+    let intentos = 0;
+    const reintento = setInterval(() => { if (voz || ++intentos > 10) clearInterval(reintento); cargarVoces(); }, 500);
+  }
+
+  /* Si no hay voz en portugués, no se reproduce nada y se muestra el aviso. */
+  function puedeSonar() {
+    if (synth && !voz) cargarVoces();
+    if (synth && voz) return true;
+    mostrarAviso(synth ? "sin-pt" : "sin-synth");
+    const caja = $(".ajustes");
+    caja.scrollIntoView({ block: "center", behavior: reducirMov ? "auto" : "smooth" });
+    caja.classList.remove("ajustes--alerta"); void caja.offsetWidth; caja.classList.add("ajustes--alerta");
+    anunciar("No hay una voz en portugués de Brasil en este navegador.");
+    return false;
+  }
 
   const vivos = new Set(); // evita que Chrome descarte el audio antes de terminar
   function decir(texto) {
     return new Promise((res) => {
-      if (!synth) { setTimeout(() => res(texto.length * 70), 600); return; }
+      if (!synth || !voz) { res(0); return; }
       const u = new SpeechSynthesisUtterance(texto.replace(/[«»]/g, ""));
-      u.lang = voz ? voz.lang : "pt-BR";
-      if (voz) u.voice = voz;
+      u.voice = voz;
+      u.lang = voz.lang;
       u.rate = st.prefs.rate;
       const t0 = performance.now();
       let listo = false;
@@ -141,6 +180,7 @@
 
   async function correr(root, fn) {
     detener();
+    if (!puedeSonar()) return false;
     const tk = ejec;
     raizActiva = root;
     root.classList.add("corriendo");
@@ -164,7 +204,7 @@
   $("#velocidad").addEventListener("click", (e) => {
     const b = e.target.closest("[data-rate]"); if (!b) return;
     st.prefs.rate = +b.dataset.rate; guardar(); aplicarPrefs();
-    if (!raizActiva) decir("Tudo certo?");
+    if (!raizActiva && voz) decir("Tudo certo?");
   });
   $("#pausa").addEventListener("click", (e) => {
     const b = e.target.closest("[data-pausa]"); if (!b) return;
@@ -384,6 +424,10 @@
       await esperar(350);
       await sonar(tr, m.ej, tk);
     });
+  });
+
+  $("#probarVoz").addEventListener("click", () => {
+    correr($(".ajustes"), (tk) => sonar($("#probarVoz"), "Oi, tudo bem? Bem-vindo ao Brasil!", tk));
   });
 
   /* Detener: botón y tecla Esc */

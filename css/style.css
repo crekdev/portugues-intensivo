@@ -337,6 +337,10 @@ p { margin: 0 0 1rem; }
 .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: .97rem; }
 .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--mata); flex: none; }
 .ajustes__aviso { margin: 0; font-size: .9rem; color: var(--acai); }
+.ajustes__aviso--fuerte { color: var(--tinta); background: var(--ipe-bg); border-left: 4px solid var(--ipe); padding: 12px 14px; border-radius: var(--radio-s); font-size: .93rem; }
+.aviso__opciones { display: grid; gap: 6px; margin-top: 8px; }
+.ajustes--alerta { animation: alerta .9s ease 2; }
+@keyframes alerta { 50% { box-shadow: 0 0 0 4px var(--ipe); } }
 .ajustes__aviso:empty { display: none; }
 
 .band--frases p { margin-bottom: .6rem; }
