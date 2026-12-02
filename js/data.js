@@ -305,7 +305,7 @@ window.PROGRAMA = {
     semana: [
       { bloque: "Traslado o desayuno", min: 30, que: "Escucha activa: podcast o lección del día. Pausa y repite frases." },
       { bloque: "Mañana", min: 30, que: "Anki (vocabulario y frases) + 20 minutos de la gramática de la semana." },
-      { bloque: "Almuerzo", min: 20, que: "Shadowing: 5 minutos de audio nativo, 4 repeticiones." },
+      { bloque: "Almuerzo", min: 20, que: "Shadowing: 5 minutos de audio nativo, 4 repeticiones, o una conversación de «Frases para repetir» en modo role-play." },
       { bloque: "Tarde o noche", min: 60, que: "Conversación (intercambio o tutor) o un episodio de serie con subtítulos en portugués + 10 frases a Anki." },
       { bloque: "Antes de dormir", min: 15, que: "Diario de voz: grábate 2 minutos sobre tu día. Lectura breve." }
     ],

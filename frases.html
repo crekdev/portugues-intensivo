@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frases para repetir · Português em 16 semanas</title>
+  <meta name="description" content="Conversaciones reales en portugués de Brasil con audio para repetir: viaje, restaurante, hotel, hacer amigos y salir de apuros.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="frases-page">
+  <a class="skip" href="#escenas">Saltar a las conversaciones</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="Volver al programa">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28">
+        <span>Português em 16 semanas</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="index.html">← Programa</a>
+        <a href="#rapidas">Respuestas</a>
+        <a href="#escenas">Conversaciones</a>
+        <a href="#bloques">Bloques</a>
+        <a href="#muletillas">Muletillas</a>
+      </nav>
+      <button class="theme" type="button" id="themeBtn" aria-label="Cambiar tema claro u oscuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero hero--frases">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1>Frases para<br>repetir.</h1>
+          <p class="lead">Conversaciones como las que vas a tener de verdad en Brasil, con audio. Escúchalas, repítelas en voz alta y después haz tú uno de los papeles.</p>
+          <ol class="pasos">
+            <li><b>Escucha</b> la conversación completa leyendo la traducción.</li>
+            <li><b>Repite</b> frase a frase: el audio se detiene para que digas cada línea.</li>
+            <li><b>Haz tu papel:</b> el audio dice la otra parte; en tu turno ves solo el español, lo dices en portugués y después escuchas cómo se dice.</li>
+            <li><b>Oculta el portugués</b> y dilo mirando solo el español.</li>
+          </ol>
+        </div>
+
+        <aside class="ajustes" aria-label="Ajustes de audio y práctica">
+          <h2 class="ajustes__t">Ajustes</h2>
+          <div class="ajustes__fila">
+            <label for="voz">Voz</label>
+            <select id="voz"></select>
+          </div>
+          <div class="ajustes__fila">
+            <span id="velLbl">Velocidad</span>
+            <div class="seg" role="group" aria-labelledby="velLbl" id="velocidad">
+              <button type="button" data-rate="0.75">Lenta</button>
+              <button type="button" data-rate="0.9">Media</button>
+              <button type="button" data-rate="1.05">Normal</button>
+            </div>
+          </div>
+          <div class="ajustes__fila">
+            <span id="pausaLbl">Tiempo para repetir</span>
+            <div class="seg" role="group" aria-labelledby="pausaLbl" id="pausa">
+              <button type="button" data-pausa="1">Corto</button>
+              <button type="button" data-pausa="1.5">Medio</button>
+              <button type="button" data-pausa="2.2">Largo</button>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="verEs" checked> Mostrar traducción al español</label>
+          <label class="check"><input type="checkbox" id="ocultarPt"> Ocultar el portugués (tócalo para verlo)</label>
+          <p class="ajustes__aviso" id="vozAviso" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SONIDOS -->
+    <section class="band band--frases">
+      <div class="wrap">
+        <p><strong>Para que suene brasileño</strong>, fíjate en esto al repetir:</p>
+        <ul class="sonidos" id="sonidos"></ul>
+      </div>
+    </section>
+
+    <!-- RESPUESTAS AUTOMÁTICAS -->
+    <section id="rapidas" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <h2>Respuestas automáticas</h2>
+            <p class="section__intro">Las preguntas que te van a hacer todos los días. La meta es responder sin pensar. Toca una tarjeta para oír la pregunta y su respuesta, o practícalas todas seguidas: el audio pregunta, te deja responder y después dice la respuesta.</p>
+          </div>
+          <div class="runbar">
+            <button class="btn" type="button" id="rapidasPlay">Practicar todas</button>
+            <button class="btn btn--ghost" type="button" data-stop hidden>Detener</button>
+          </div>
+        </div>
+        <div class="rapidas" id="rapidasGrid"></div>
+      </div>
+    </section>
+
+    <!-- ESCENAS -->
+    <section id="escenas" class="section section--tint">
+      <div class="wrap">
+        <h2>Conversaciones reales</h2>
+        <p class="section__intro">Situaciones de viaje, conversación y supervivencia en portugués coloquial de Brasil: el que se oye en la calle, con «tô», «tá», «pra» y «a gente». Toca cualquier línea para oírla sola.</p>
+        <div class="chips" id="escenaFiltros" role="group" aria-label="Filtrar conversaciones"></div>
+        <div class="escenas" id="escenasList"></div>
+      </div>
+    </section>
+
+    <!-- BLOQUES -->
+    <section id="bloques" class="section">
+      <div class="wrap">
+        <h2>Bloques que sirven para todo</h2>
+        <p class="section__intro">Estructuras que los brasileños usan a cada rato. Aprende el bloque, no la palabra suelta: con cada uno armas decenas de frases. Repite los ejemplos y después inventa uno tuyo en voz alta.</p>
+        <div class="bloques" id="bloquesGrid"></div>
+      </div>
+    </section>
+
+    <!-- MULETILLAS -->
+    <section id="muletillas" class="section section--ink">
+      <div class="wrap">
+        <h2>Muletillas y reacciones</h2>
+        <p class="section__intro">Son las palabras que hacen que una conversación suene natural. Úsalas para reaccionar mientras el otro habla y para ganar tiempo mientras piensas.</p>
+        <div class="table-wrap">
+          <table class="fa mul">
+            <thead><tr><th scope="col">Portugués</th><th scope="col">Significa</th><th scope="col">Ejemplo</th><th scope="col"><span class="sr">Escuchar</span></th></tr></thead>
+            <tbody id="muletillasBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>El audio usa la voz en portugués de Brasil de tu navegador o teléfono, así que el sonido varía según el dispositivo. Si no oyes nada, instala la voz «Português (Brasil)» en la configuración de idioma o de texto a voz de tu sistema. Las conversaciones que marcas como practicadas se guardan solo en este navegador.</p>
+      <p><a href="index.html">← Volver al programa de 16 semanas</a></p>
+    </div>
+  </footer>
+
+  <div class="sr" aria-live="polite" id="anuncio"></div>
+
+  <script src="js/frases-data.js"></script>
+  <script src="js/frases.js"></script>
+</body>
+</html>
