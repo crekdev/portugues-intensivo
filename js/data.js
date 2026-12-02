@@ -148,7 +148,7 @@ window.PROGRAMA = {
       situacion: "Narrar una historia larga con inicio, problema y final.",
       videos: ["WZz_1_Me9-E", "v9KK4-5VF0k"],
       escucha: "Shadowing diario de 10 minutos con un audio nativo corto.",
-      lectura: "Una crônica breve (Verissimo, Sabino o Rubem Braga).",
+      lectura: "Una crônica breve del Portal da Crônica Brasileira (Rubem Braga, Otto Lara Resende, Stanislaw Ponte Preta).",
       mision: "Conversación de 20 minutos con un nativo que no hable español.",
       tareas: [
         "Shadowing de 10 minutos durante 6 días",
@@ -182,8 +182,8 @@ window.PROGRAMA = {
       gramatica: "Futuro do subjuntivo (quando eu tiver, se você quiser, assim que puder). Infinitivo pessoal (para a gente fazer / para nós fazermos).",
       situacion: "Planificar un viaje o un proyecto con condiciones.",
       videos: ["eJbQQHBRUx8"],
-      escucha: "Podcast Café Brasil (nativo, con transcripciones).",
-      lectura: "Un cuento corto de Machado de Assis en Domínio Público (con diccionario).",
+      escucha: "Podcast Café Brasil (nativo, de cultura y sociedad).",
+      lectura: "«A Cartomante», cuento corto de Machado de Assis publicado por la Academia Brasileira de Letras (con diccionario).",
       mision: "Explica tu plan para viajar a Brasil con 10 frases condicionales.",
       tareas: [
         "Escribir 20 frases con «quando / se / assim que» + futuro do subjuntivo",
@@ -282,7 +282,7 @@ window.PROGRAMA = {
       situacion: "Conversación larga con un nativo desconocido y una presentación personal grabada.",
       videos: ["v9KK4-5VF0k"],
       escucha: "Elige tu serie brasileña favorita y mírala sin subtítulos.",
-      lectura: "Acervo Celpe-Bras (INEP): tareas orales de exámenes anteriores.",
+      lectura: "Acervo Celpe-Bras (UFRGS): tareas orales de exámenes anteriores.",
       mision: "Conversación de 45 minutos con un nativo y un video de 3 minutos «minha vida em português».",
       tareas: [
         "Conversación final de 45 minutos",
@@ -320,11 +320,11 @@ window.PROGRAMA = {
     { id: "-C-btAPV4B8", titulo: "Cómo unir palabras para sonar nativo", canal: "Speaking Brazilian", nivel: "A2–B1", cat: "Pronunciación", nota: "Por qué los brasileños parecen hablar «todo junto» y cómo imitarlo." },
     { id: "HuW57Gjop5Q", titulo: "¿Cuánto toma aprender portugués? (y si hablas español)", canal: "Speaking Brazilian", nivel: "Todos", cat: "Consejos", nota: "Expectativas realistas para hispanohablantes. Ideal para la semana 1." },
     { id: "v9KK4-5VF0k", titulo: "Cómo mejorar tu portugués en 30 días", canal: "Speaking Brazilian", nivel: "Todos", cat: "Consejos", nota: "Plan de hábitos diarios. Complementa la rutina de este programa." },
-    { id: "WZz_1_Me9-E", titulo: "Técnica de imitación para conversar", canal: "Speaking Brazilian", nivel: "A2–B1", cat: "Habla", nota: "El ejercicio base del shadowing que usas desde la semana 8." },
+    { id: "WZz_1_Me9-E", titulo: "Practica conversación conmigo: las fiestas de fin de año", canal: "Speaking Brazilian", nivel: "A2–B1", cat: "Habla", nota: "Responde en voz alta en las pausas del video. Es el ejercicio base del shadowing que usas desde la semana 8." },
     { id: "buJC2pLStB0", titulo: "¿Hay que estudiar gramática?", canal: "Speaking Brazilian", nivel: "Todos", cat: "Consejos", nota: "Cuánta gramática necesitas realmente para hablar." },
     { id: "rPyijDBTYgI", titulo: "Los brasileños no dicen «sim»", canal: "Speaking Brazilian", nivel: "A2–B1", cat: "Habla", nota: "Cómo responden realmente los brasileños. Te hace sonar natural de inmediato." },
     { id: "5em2rhzvSjQ", titulo: "Por qué a los brasileños les cuesta decir «no»", canal: "Speaking Brazilian", nivel: "A2–B1", cat: "Cultura", nota: "Cultura y cortesía: cómo rechazar sin ser brusco." },
-    { id: "MDTI_ONRPDc", titulo: "¿«Para» o «a»? El error de todos", canal: "Speaking Brazilian", nivel: "B1", cat: "Gramática", nota: "Preposiciones de movimiento como se usan en el habla real." },
+    { id: "MDTI_ONRPDc", titulo: "¿«Para» o «a»? El error que cometen hasta los brasileños", canal: "Speaking Brazilian", nivel: "B1", cat: "Gramática", nota: "Preposiciones de movimiento como se usan en el habla real." },
     { id: "eJbQQHBRUx8", lista: "PLVPq-uWoe5km0VdfrQxLFex5Cs98wQYfH", titulo: "Bate-papo: conversaciones nativas (playlist)", canal: "Speaking Brazilian", nivel: "B1–B2", cat: "Escucha", nota: "Conversaciones reales para la fase 3 y 4. Primero con subtítulos, luego sin ellos." }
   ],
 
@@ -334,37 +334,37 @@ window.PROGRAMA = {
     { nombre: "Varal de Histórias", url: "https://www.youtube.com/@VaraldeHistorias", nivel: "A1–A2", que: "Cuentos narrados despacio y con claridad." },
     { nombre: "O Show da Luna", url: "https://www.youtube.com/@OShowDaLuna", nivel: "A1–A2", que: "Animación infantil con portugués claro y vocabulario cotidiano." },
     { nombre: "Brasil Escola", url: "https://www.youtube.com/@brasilescola/", nivel: "B1–B2", que: "Clases para estudiantes brasileños: portugués nativo y temas variados." },
-    { nombre: "Porta dos Fundos", url: "https://www.youtube.com/results?search_query=Porta+dos+Fundos", nivel: "B2", que: "Sketches de humor: jerga, ironía y velocidad real." }
+    { nombre: "Porta dos Fundos", url: "https://www.youtube.com/@portadosfundos", nivel: "B2", que: "Sketches de humor: jerga, ironía y velocidad real." }
   ],
 
   audio: [
-    { nombre: "Tá Falado", url: "https://laits.utexas.edu/tafalado/", nivel: "A1–B1", que: "Podcast de la Universidad de Texas sobre pronunciación y gramática del portugués pensado para quienes ya hablan español." },
-    { nombre: "Clica Brasil", url: "https://laits.utexas.edu/clicabrasil/", nivel: "A2–B1", que: "Videos cortos de brasileños reales con transcripción y glosario de reducciones (tá, tô, pra)." },
+    { nombre: "Tá Falado", url: "https://coerll.utexas.edu/brazilpod/tafalado/", nivel: "A1–B1", que: "Podcast de la Universidad de Texas sobre pronunciación y gramática del portugués pensado para quienes ya hablan español. 46 episodios con transcripción en PDF (sitio archivado, sigue disponible)." },
+    { nombre: "Clica Brasil", url: "https://laits.utexas.edu/clicabrasil/index.html", nivel: "A2–B2", que: "Videos cortos de brasileños reales con transcripción, traducción y glosario de la Universidad de Texas." },
     { nombre: "Speaking Brazilian Podcast", url: "https://open.spotify.com/show/7bqpF6oR6mifWxM8PMHU2Y", nivel: "A2–B1", que: "Lecciones en audio de 10–15 minutos." },
     { nombre: "Carioca Connection", url: "https://podcasts.apple.com/podcast/id1111786097", nivel: "B1–B2", que: "Conversaciones informales entre cariocas con expresiones auténticas." },
-    { nombre: "Café Brasil", url: "https://portalcafebrasil.com.br/todos/podcasts/", nivel: "B2", que: "Podcast nativo de cultura y sociedad, con transcripciones." }
+    { nombre: "Café Brasil", url: "https://portal.lucianopires.com.br/categoria/podcasts/", nivel: "B2", que: "Podcast nativo de Luciano Pires sobre cultura y sociedad, con episodios nuevos cada semana." }
   ],
 
   lecturas: {
     "A1": [
       { titulo: "De lá pra cá", autor: "Isabella Oliveira y Raiany Souza (UnB)", url: "https://core.ac.uk/download/489819224.pdf", gratis: true, que: "Libro introductorio de portugués de Brasil nivel A1, con enfoque comunicativo. PDF gratuito." },
-      { titulo: "Transcripciones de Clica Brasil", autor: "Universidad de Texas", url: "https://laits.utexas.edu/clicabrasil/", gratis: true, que: "Lee lo que dicen brasileños reales mientras los escuchas." },
+      { titulo: "Transcripciones de Tá Falado", autor: "Universidad de Texas", url: "https://coerll.utexas.edu/brazilpod/tafalado/lesson-01.html", gratis: true, que: "Cada lección trae el diálogo en PDF en portugués, español e inglés. Empieza por la lección 1 y avanza con el menú de la página." },
       { titulo: "Cuentos de Varal de Histórias", autor: "YouTube", url: "https://www.youtube.com/@VaraldeHistorias", gratis: true, que: "Activa los subtítulos automáticos en portugués y lee mientras escuchas." }
     ],
     "A2": [
       { titulo: "Letras de canciones brasileñas", autor: "Letras.mus.br", url: "https://www.letras.mus.br/", gratis: true, que: "Elige artistas que te gusten y lee la letra mientras escuchas. Canta en voz alta: es shadowing con música." },
-      { titulo: "Reinações de Narizinho", autor: "Monteiro Lobato", url: "http://www.dominiopublico.gov.br/", gratis: true, que: "Clásico infantil brasileño de lenguaje sencillo. Búscalo en bibliotecas digitales de dominio público." },
-      { titulo: "Gibis de Turma da Mônica", autor: "Mauricio de Sousa", url: "https://www.google.com/search?q=Turma+da+M%C3%B4nica+gibi", gratis: false, que: "Cómics con diálogos cortos y lenguaje cotidiano. Ediciones económicas." }
+      { titulo: "Transcripciones de Clica Brasil", autor: "Universidad de Texas", url: "https://laits.utexas.edu/clicabrasil/index.html", gratis: true, que: "Lee lo que dicen brasileños reales mientras los escuchas. Empieza por las primeras unidades: el material sube hasta nivel intermedio-avanzado." }
     ],
     "B1": [
       { titulo: "Agência Brasil", autor: "Agencia pública de noticias", url: "https://agenciabrasil.ebc.com.br/", gratis: true, que: "Noticias claras y gratuitas. Lee una al día y resúmela en voz alta." },
       { titulo: "BBC News Brasil", autor: "BBC", url: "https://www.bbc.com/portuguese", gratis: true, que: "Artículos y explicadores de actualidad con lenguaje accesible." },
-      { titulo: "Crônicas de Verissimo, Sabino o Rubem Braga", autor: "Antologías", url: "https://www.google.com/search?q=cr%C3%B4nicas+Luis+Fernando+Verissimo", gratis: false, que: "Textos cortos, humorísticos y cotidianos: el género más brasileño. Busca antologías en bibliotecas." }
+      { titulo: "Portal da Crônica Brasileira", autor: "Instituto Moreira Salles y Fundação Casa de Rui Barbosa", url: "https://cronicabrasileira.org.br/", gratis: true, que: "Crônicas completas de Rubem Braga, Otto Lara Resende, Stanislaw Ponte Preta y otros: textos cortos y cotidianos, el género más brasileño." }
     ],
     "B2": [
-      { titulo: "Contos de Machado de Assis", autor: "Machado de Assis", url: "http://www.dominiopublico.gov.br/", gratis: true, que: "«A Cartomante» y «Missa do Galo» son cortos y gratuitos en Domínio Público. Lenguaje del siglo XIX: úsalo con diccionario." },
-      { titulo: "Acervo Celpe-Bras", autor: "INEP (Gobierno de Brasil)", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras", gratis: true, que: "Tareas orales y escritas del examen oficial de portugués para extranjeros. Ideal para la semana 16." },
-      { titulo: "Felicidade Clandestina", autor: "Clarice Lispector", url: "https://www.google.com/search?q=Felicidade+Clandestina+Clarice+Lispector", gratis: false, que: "Cuentos breves e intensos de una de las grandes autoras brasileñas." }
+      { titulo: "A Cartomante", autor: "Machado de Assis · Academia Brasileira de Letras", url: "https://academia.org.br/abl/media/A%20CARTOMANTE_MACHADO%20DE%20ASSIS.PDF", gratis: true, que: "Cuento completo y gratuito en el sitio de la Academia Brasileira de Letras. Lenguaje del siglo XIX: úsalo con diccionario." },
+      { titulo: "Acervo Celpe-Bras", autor: "UFRGS", url: "https://www.ufrgs.br/acervocelpebras/", gratis: true, que: "Exámenes anteriores y documentos públicos del examen oficial de portugués para extranjeros, reunidos por la Universidade Federal do Rio Grande do Sul. Ideal para la semana 16." },
+      { titulo: "Celpe-Bras: información oficial", autor: "INEP (Gobierno de Brasil)", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras", gratis: true, que: "Fechas, inscripción y formato del examen, directo del organismo que lo aplica." },
+      { titulo: "Felicidade Clandestina", autor: "Clarice Lispector", url: "https://www.skoob.com.br/livro/927ED58030", gratis: false, que: "Cuentos breves e intensos de una de las grandes autoras brasileñas (editorial Rocco). Ficha del libro en Skoob, la red de lectores de Brasil." }
     ]
   },
 
@@ -423,7 +423,7 @@ window.PROGRAMA = {
     { nombre: "Language Reactor", url: "https://www.languagereactor.com/", que: "Extensión de Chrome con subtítulos dobles y diccionario en YouTube y Netflix." },
     { nombre: "Tandem", url: "https://www.tandem.net/", que: "Intercambio de idiomas con brasileños que aprenden español." },
     { nombre: "HelloTalk", url: "https://www.hellotalk.com/", que: "Chat y llamadas de intercambio con correcciones de nativos." },
-    { nombre: "Forvo", url: "https://forvo.com/languages/pt/", que: "Pronunciación de cualquier palabra por hablantes nativos (filtra Brasil)." },
+    { nombre: "Forvo", url: "https://forvo.com/", que: "Pronunciación de cualquier palabra por hablantes nativos. Busca la palabra y elige un hablante de Brasil." },
     { nombre: "WordReference", url: "https://www.wordreference.com/espt/", que: "Diccionario español–portugués con foros de dudas reales." }
   ]
 };

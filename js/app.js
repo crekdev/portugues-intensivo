@@ -301,7 +301,7 @@
         <h3>${esc(l.titulo)}</h3>
         <p class="reading__autor">${esc(l.autor)}</p>
         <p>${esc(l.que)}</p>
-        <a href="${esc(l.url)}" target="_blank" rel="noopener">${l.gratis ? "Ir al recurso" : "Buscar"}</a>
+        <a href="${esc(l.url)}" target="_blank" rel="noopener">${l.gratis ? "Ir al recurso" : "Ver libro"}</a>
       </article>`).join("")}</div>`;
   }
   $("#levelTabs").addEventListener("click", (e) => {
